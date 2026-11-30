@@ -43,7 +43,7 @@ fn problem_1() {
     println!("  The length of '{}' is {}.", s1, len);
 }
 
-fn calculate_length(s: &String) -> usize {
+fn calculate_length(s: &str) -> usize {
     s.len()
 }
 
@@ -106,7 +106,7 @@ fn problem_4() {
     }
 
     let r2 = &mut s;
-    r2.push_str("!");
+    r2.push('!');
     println!("  r2: {}", r2);
 }
 
@@ -126,8 +126,7 @@ fn problem_5() {
 }
 
 fn create_string() -> String {
-    let s = String::from("hello");
-    s
+    String::from("hello")
 }
 
 // ============================================================================
@@ -178,28 +177,29 @@ fn problem_7() {
 /// Takes ownership of a String, converts it to uppercase, and returns it.
 ///
 /// Demonstrates: move in, transform, move out ("consume and return" pattern).
-fn to_uppercase_owned(_s: String) -> String {
+pub fn to_uppercase_owned(s: String) -> String {
     s.to_uppercase()
 }
 
 /// Borrows a String immutably and returns its length.
 ///
 /// Demonstrates: read-only borrowing.
-fn string_length(_s: &String) -> usize {
+#[allow(clippy::ptr_arg)]
+pub fn string_length(s: &String) -> usize {
     s.len()
 }
 
 /// Borrows a String mutably and appends `suffix` to it in place.
 ///
 /// Demonstrates: in-place mutation through a mutable borrow.
-fn append_suffix(_s: &mut String, _suffix: &str) {
+pub fn append_suffix(s: &mut String, suffix: &str) {
     s.push_str(suffix);
 }
 
 /// Creates a new owned String by concatenating two borrowed string slices.
 ///
 /// Demonstrates: producing owned data from borrowed inputs.
-fn concat_strings(_s1: &str, _s2: &str) -> String {
+pub fn concat_strings(s1: &str, s2: &str) -> String {
     format!("{s1}{s2}")
 }
 
