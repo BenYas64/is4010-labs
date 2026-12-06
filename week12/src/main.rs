@@ -12,11 +12,11 @@ fn main() {
 
     // Try it out once you have implementations working:
     let mut s: Stack<i32> = Stack::new();
-     s.push(1);
-     s.push(2);
-     s.push(3);
-     println!("{}", s);           // requires Display impl
-    // for item in s { println!("{}", item); }  // requires IntoIterator impl
+    s.push(1);
+    s.push(2);
+    s.push(3);
+    println!("{}", s); // requires Display impl
+                       // for item in s { println!("{}", item); }  // requires IntoIterator impl
 }
 
 // ============================================================================
