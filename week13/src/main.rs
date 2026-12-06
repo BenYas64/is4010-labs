@@ -25,8 +25,20 @@ fn main() {
 /// - `longest_word` is an empty String for empty input.
 ///
 /// Hint: use iterator adaptors (.split_whitespace(), .map(), .max_by_key(), etc.)
-pub fn analyze_text(_text: &str) -> (usize, f64, String) {
-    todo!("Implement analyze_text")
+pub fn analyze_text(text: &str) -> (usize, f64, String) {
+    let words: Vec<&str> = text.split_whitespace().collect();
+    let word_count = words.len();
+    let average_word_length = if word_count > 0 {
+        words.iter().map(|s| s.len() as f64).sum::<f64>() / word_count as f64
+    } else {
+        0.0
+    };
+    // Keep the FIRST of the longest words (max_by_key would keep the last one).
+    let longest_word = words
+        .iter()
+        .fold("", |best, &w| if w.len() > best.len() { w } else { best })
+        .to_string();
+    (word_count, average_word_length, longest_word)
 }
 
 /// Returns the sum of the squares of all even numbers in `numbers`.
@@ -34,8 +46,12 @@ pub fn analyze_text(_text: &str) -> (usize, f64, String) {
 /// Example: [1, 2, 3, 4] → 2² + 4² = 4 + 16 = 20
 ///
 /// Hint: .filter(), .map(), .sum()
-pub fn process_numbers(_numbers: &[i32]) -> i32 {
-    todo!("Implement process_numbers")
+pub fn process_numbers(numbers: &[i32]) -> i32 {
+    numbers
+        .iter()
+        .filter(|n| *n % 2 == 0) // keep only the even numbers
+        .map(|n| n * n) // square each one
+        .sum() // add them up
 }
 
 /// Returns a closure that counts up from 1 each time it is called.
@@ -47,8 +63,11 @@ pub fn process_numbers(_numbers: &[i32]) -> i32 {
 /// assert_eq!(counter(), 3);
 /// ```
 pub fn make_counter() -> impl FnMut() -> i32 {
-    let mut _count = 0;
-    move || todo!("Implement make_counter, hint: increment _count and return it")
+    let mut count = 0;
+    move || {
+        count += 1;
+        count
+    }
 }
 
 // ============================================================================
@@ -57,8 +76,11 @@ pub fn make_counter() -> impl FnMut() -> i32 {
 
 /// Divides `a` by `b`.
 /// Returns `Ok(result)` on success, or `Err("division by zero")` when `b` is 0.0.
-pub fn divide(_a: f64, _b: f64) -> Result<f64, String> {
-    todo!("Implement divide")
+pub fn divide(a: f64, b: f64) -> Result<f64, String> {
+    if b == 0.0 {
+        return Err("division by zero".to_string());
+    }
+    Ok(a / b)
 }
 
 /// Error type for parse_positive_number.
@@ -71,15 +93,24 @@ pub enum ParseError {
 }
 
 impl fmt::Display for ParseError {
-    fn fmt(&self, _f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        todo!("Implement Display for ParseError")
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            ParseError::NotANumber => write!(f, "not a number"),
+            ParseError::NotPositive => write!(f, "not a positive number"),
+        }
     }
 }
 
 /// Parses `input` as a positive integer (> 0).
 /// Returns the number on success, or an appropriate `ParseError` on failure.
-pub fn parse_positive_number(_input: &str) -> Result<i32, ParseError> {
-    todo!("Implement parse_positive_number")
+pub fn parse_positive_number(input: &str) -> Result<i32, ParseError> {
+    // Turn Rust's built-in parse error into our own NotANumber error.
+    let number: i32 = input.parse().map_err(|_| ParseError::NotANumber)?;
+
+    if number <= 0 {
+        return Err(ParseError::NotPositive);
+    }
+    Ok(number)
 }
 
 // ============================================================================
